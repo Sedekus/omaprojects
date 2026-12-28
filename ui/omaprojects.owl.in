@@ -1,0 +1,858 @@
+app "omaprojects" {
+  meta { owl: 34 }
+  requires { pacman: ["python", "bash", "coreutils", "sqlite", "git", "openssh", "ca-certificates", "micro"] }
+  title: ""
+  icon: """@APP_ICON@"""
+  strings {
+    en {
+      systemAgent: "System default"
+      inherited: "Use app default"
+      projectAgent: "Project agent"
+      noAgents: "No agents installed"
+      unavailable: "Unavailable"
+      chooseAgent: "Choose agent"
+      newOnly: "This agent starts a new chat."
+      appChoice: "App default"
+      project: "Project"
+      search: "Search projects"
+      archive: "Archive"
+      allProjects: "Active"
+      restore: "Restore from archive"
+      hideProject: "Archive project"
+      pin: "Pin"
+      unpin: "Unpin"
+      save: "Save"
+      saved: "Done"
+      working: "Working…"
+      edit: "Edit project"
+      display: "Only the display name and description change. The folder and AGENTS.md stay intact."
+      editGuide: "Edit AGENTS.md"
+      sessions: "Agent"
+      newChat: "New chat"
+      resume: "Continue"
+      recent: "Chat history"
+      occupied: "Open"
+      task: "Task for a new chat"
+      dev: "Develop"
+      tests: "Tests"
+      docs: "Docs"
+      noChat: "No saved chats"
+      installAgent: "Install or configure agents"
+      defaultAgent: "Default agent"
+      templates: "AGENTS.md template"
+      templateHelp: "The default instructions are in English. Custom templates are saved per interface language. Name and description are added automatically."
+      resetTpl: "Restore default template"
+      autoKey: "Use SSH configuration"
+      newKey: "Create SSH key in terminal"
+      keyNote: "Choose a key in ~/.ssh. Background operations require noninteractive access. Verify the server fingerprint on first connection in a terminal."
+      filesChanged: "Changed files"
+      history: "Commit history"
+      branches: "Branches"
+      switchBranch: "Switch to branch"
+      newBranch: "New branch name"
+      createBranch: "Create and switch"
+      author: "Commit author"
+      authorNote: "Name and email are saved for this repository only."
+      message: "Commit message"
+      commit: "Commit selected"
+      pushConfirm: "Confirm push"
+      pushNote: "Send commits to this remote branch?"
+      pullNote: "Fast-forward the current branch from origin? Project files will change."
+      cancel: "Cancel"
+      selectFiles: "Commits the full current contents of selected files."
+      limited: "Showing a partial list."
+      none: "Nothing here"
+      retry: "Retry"
+      check: "Check the details and try again."
+      sshInfo: "Git over SSH"
+      refresh: "Refresh"
+      copyPublic: "Copy public key"
+      noKey: "No available keys"
+      current: "Current"
+      localMode: "Local"
+      initMode: "New Git"
+      cloneMode: "Clone"
+      repo: "Repository"
+      branch: "Branch"
+      noRemote: "No origin configured"
+      remoteHint: "Origin URL (optional)"
+      connect: "Set up Git"
+      addRemote: "Add origin"
+      refreshGit: "Refresh status"
+      statusHint: "Compared with the last fetched data. Refresh checks local files only."
+      connectHint: "Initializes a local repository without committing. You can add origin later."
+      clean: "Clean"
+      dirty: "Changes"
+      conflict: "Conflict"
+      diverged: "Branches differ"
+      gitError: "Git error"
+      autoName: "From repository URL"
+      cloneHint: "Use HTTPS or SSH without a token. Existing AGENTS.md is preserved. For SSH, set up a key and verify the host in a terminal first."
+      cloneAction: "Clone repository"
+      cloning: "Cloning…"
+      failed: "Could not start Git."
+      heading: "omaprojects"
+      newProject: "New project"
+      settings: "Settings"
+      addProject: "＋  Add project"
+      total: "Total"
+      loading: "Loading…"
+      loadError: "Could not read ~/Projects. Tap to retry."
+      empty: "Add your first project"
+      files: "Files"
+      agent: "Agent  ↗"
+      name: "Name"
+      nameHint: "Project name"
+      description: "Description"
+      optional: "Optional"
+      hint: "A folder will be created in ~/Projects. Its AGENTS.md file will contain the description and agent instructions."
+      creating: "Creating…"
+      create: "Create project"
+      sort: "Sort by"
+      descriptions: "Descriptions"
+      byName: "Name"
+      byDate: "Folder date"
+      shown: "Shown"
+      hidden: "Hidden"
+      openFolder: "Open projects folder  ↗"
+    }
+    ru {
+      systemAgent: "Системный"
+      inherited: "Как в приложении"
+      projectAgent: "Агент проекта"
+      noAgents: "Нет установленных агентов"
+      unavailable: "Недоступен"
+      chooseAgent: "Выбрать агента"
+      newOnly: "Для этого агента доступен новый диалог."
+      appChoice: "По умолчанию в приложении"
+      project: "Проект"
+      search: "Поиск проектов"
+      archive: "Архив"
+      allProjects: "Активные"
+      restore: "Вернуть из архива"
+      hideProject: "В архив"
+      pin: "Закрепить"
+      unpin: "Открепить"
+      save: "Сохранить"
+      saved: "Готово"
+      working: "Выполняется…"
+      edit: "Изменить карточку"
+      display: "Имя и описание меняются только в списке. Папка и AGENTS.md останутся прежними."
+      editGuide: "Редактировать AGENTS.md"
+      sessions: "Агент"
+      newChat: "Новый диалог"
+      resume: "Продолжить"
+      recent: "История диалогов"
+      occupied: "Открыт"
+      task: "Задача для нового диалога"
+      dev: "Разработка"
+      tests: "Тесты"
+      docs: "Документы"
+      noChat: "Нет сохранённых диалогов"
+      installAgent: "Установка и настройка агентов"
+      defaultAgent: "Агент по умолчанию"
+      templates: "Шаблон AGENTS.md"
+      templateHelp: "Стандартные инструкции на английском. Ваш шаблон сохраняется для текущего языка интерфейса. Название и описание добавляются автоматически."
+      resetTpl: "Вернуть стандартный шаблон"
+      autoKey: "Из конфигурации SSH"
+      newKey: "Создать SSH-ключ в терминале"
+      keyNote: "Выберите ключ из ~/.ssh. Для фоновых операций ключ должен быть доступен без запроса пароля. Проверьте отпечаток сервера при первом подключении в терминале."
+      filesChanged: "Изменённые файлы"
+      history: "История коммитов"
+      branches: "Ветки"
+      switchBranch: "Переключиться на ветку"
+      newBranch: "Название новой ветки"
+      createBranch: "Создать и перейти"
+      author: "Автор коммитов"
+      authorNote: "Имя и почта сохраняются только в этом репозитории."
+      message: "Сообщение коммита"
+      commit: "Создать коммит"
+      pushConfirm: "Подтвердить Push"
+      pushNote: "Отправить коммиты в эту ветку на сервере?"
+      pullNote: "Обновить текущую ветку из origin без слияния? Изменятся файлы проекта."
+      cancel: "Отмена"
+      selectFiles: "В коммит войдёт всё текущее содержимое выбранных файлов."
+      limited: "Показана только часть списка."
+      none: "Список пуст"
+      retry: "Повторить"
+      check: "Проверьте данные и повторите."
+      sshInfo: "SSH для Git"
+      refresh: "Обновить"
+      copyPublic: "Копировать открытый ключ"
+      noKey: "Нет доступных ключей"
+      current: "Текущая"
+      localMode: "Без Git"
+      initMode: "Новый Git"
+      cloneMode: "Из Git"
+      repo: "Репозиторий"
+      branch: "Ветка"
+      noRemote: "Нет привязки к origin"
+      remoteHint: "Адрес origin (необязательно)"
+      connect: "Подключить Git"
+      addRemote: "Добавить origin"
+      refreshGit: "Обновить статус"
+      statusHint: "Сравнение с последними полученными данными. Обновление не обращается к серверу."
+      connectHint: "Создаст локальный репозиторий без коммита. Адрес origin можно добавить позже."
+      clean: "Без изменений"
+      dirty: "Есть изменения"
+      conflict: "Конфликт"
+      diverged: "Ветки различаются"
+      gitError: "Ошибка Git"
+      autoName: "Из адреса репозитория"
+      cloneHint: "Используйте HTTPS или SSH без токена. Существующий AGENTS.md сохранится. Для SSH заранее настройте ключ и подтвердите хост в терминале."
+      cloneAction: "Клонировать"
+      cloning: "Клонирование…"
+      failed: "Не удалось запустить Git."
+      heading: "omaprojects"
+      newProject: "Новый проект"
+      settings: "Настройки"
+      addProject: "＋  Добавить проект"
+      total: "Всего"
+      loading: "Загрузка…"
+      loadError: "Не удалось прочитать ~/Projects. Нажмите для повтора."
+      empty: "Добавьте первый проект"
+      files: "Файлы"
+      agent: "Агент  ↗"
+      name: "Название"
+      nameHint: "Название проекта"
+      description: "Описание"
+      optional: "Необязательно"
+      hint: "В ~/Projects появится папка проекта. Описание и инструкции для агента сохранятся в AGENTS.md."
+      creating: "Создание…"
+      create: "Создать проект"
+      sort: "Сортировка"
+      descriptions: "Описания"
+      byName: "По имени"
+      byDate: "По дате папки"
+      shown: "Показаны"
+      hidden: "Скрыты"
+      openFolder: "Открыть папку проектов  ↗"
+    }
+  }
+  source registry = android.agents
+  let available = registry.installed ?? []
+  let systemBin = registry.default.bin ?? ""
+  let bins = map(available, a => a.bin)
+  @BOOTSTRAP@
+  source job = file("~/.cache/omalauncher-projects-clone.json") json
+  source tick = clock every 30s
+  state deadline = 0 persist
+  state cloneId = "" persist
+  state modeId = 0 persist
+  state remoteUrl = ""
+  state selected = ""
+  state pageId = 0
+  state byName = false persist
+  state details = true persist
+  state pname = ""
+  state description = ""
+  state result = ""
+  state picking = false
+  state query = ""
+  state archived = false
+  state section = 0
+  state editing = false
+  state editName = ""
+  state editDesc = ""
+  state taskText = ""
+  state panelId = 0
+  state chosen = []
+  state comment = ""
+  state branchName = ""
+  state authorName = ""
+  state authorEmail = ""
+  state confirmOp = ""
+  state pushToken = ""
+  state targetBranch = ""
+  state response = ""
+  state gitOperation = ""
+  state gitJob = "" persist
+  state gitDeadline = 0 persist
+  state templateText = ""
+  state editTemplate = false
+  let viewPath = pageId == 3 ? selected : ""
+  source more = cmd("test ${sh(data.ok ? 'ready' : 'wait')} = ready && python -Es @RUNTIME@/manager.py view ${sh(lang())} ${sh(viewPath)} ${sh(systemBin)}") every 60s json status
+  source gitResult = file("~/.cache/omalauncher-projects-git.json") json
+  let metaInfo = more.out
+  let loaded = metaInfo.path == selected && selected != ""
+  let repo = loaded ? metaInfo.git : null
+  let items = data.out ?? []
+  let matches = filter(items, x => x.archived == archived && contains(lower(x.name + " " + x.desc), lower(trim(query))))
+  let projects = sortBy(byName ? sortBy(matches, x => lower(x.name)) : matches, x => x.pinned ? 0 : 1)
+  let active = find(items, x => x.path == selected)
+  let baseChoice = pageId == 3 ? (active.defaultAgent ?? "") : (metaInfo.agent ?? "")
+  let appBin = baseChoice != "" ? baseChoice : systemBin
+  let preference = pageId == 3 ? (active.agent ?? "") : baseChoice
+  let agentBin = preference != "" ? preference : appBin
+  let agentInfo = find(available, a => a.bin == agentBin)
+  let inheritedBin = pageId == 3 ? appBin : systemBin
+  let inheritedName = find(available, a => a.bin == inheritedBin).name ?? inheritedBin
+  let canResume = metaInfo.canResume == true
+  let busy = result == "..." || cloneId != "" || response == "..." || gitJob != ""
+  let canCreate = modeId == 2 ? trim(remoteUrl) != "" : trim(pname) != ""
+  let ink = foreground
+  let sub = mix(background, foreground, 0.72)
+  let mint = accent
+  let card = mix(background, foreground, 0.055)
+  let deep = background
+  component AgentPicker() {
+    Column {
+      fill: width
+      gap: 6
+      if len(available) == 0 {
+        Text { text: str.noAgents; color: sub }
+      } else {
+        Row {
+          fill: width
+          background: card
+          radius: 8 * corners
+          padding: 12
+          align: center
+          onTap: picking = !picking
+          if agentInfo != null { Image { src: agentInfo.icon; size: 25 } }
+          Column {
+            weight: 1
+            gap: 3
+            Text { text: agentInfo == null ? "${str.unavailable} · ${agentBin}" : agentInfo.name; color: agentInfo == null ? yellow : ink; bold: true }
+            Text { text: preference == "" ? (pageId == 3 ? str.inherited : str.systemAgent) : (pageId == 3 ? str.projectAgent : str.appChoice); fontSize: 12; color: sub }
+          }
+          Text { text: picking ? "−" : "＋"; color: mint; fontSize: 18 }
+        }
+        if picking {
+          for option in flatten([[{bin: "", name: (pageId == 3 ? str.inherited : str.systemAgent) + " · " + inheritedName}], available]) key option.bin {
+            Row {
+              fill: width
+              padding: [12, 10]
+              align: center
+              onTap: {
+                if !busy {
+                  response = "..."
+                  response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} agent ${sh(viewPath)} ${sh(option.bin)} ${sh(toJson(bins))}")
+                  picking = false
+                }
+              }
+              Text { text: preference == option.bin ? "●" : "○"; color: mint }
+              if option.bin != "" { Image { src: option.icon; size: 22 } }
+              Text { text: option.name; weight: 1; fontSize: 14; color: ink }
+            }
+          }
+        }
+      }
+      Text { text: str.installAgent; color: mint; fontSize: 14; padding: [0, 8]; onTap: launcher("agents") }
+    }
+  }
+  back: pageId != 0
+  onBack: { if picking { picking = false } else if confirmOp != "" { confirmOp = "" } else { pageId = 0; picking = false; response = ""; editTemplate = false } }
+  when gitDeadline > 0 && tick > gitDeadline { gitDeadline = 0; gitJob = ""; response = str.failed }
+  when gitJob != "" && gitResult.token == gitJob { gitDeadline = 0; gitJob = ""; response = gitResult.message; if response != "OK" { gitOperation = "" } }
+  when response == "OK" {
+    response = str.saved
+    if gitOperation == "commit" { chosen = []; comment = "" }
+    if gitOperation == "create" { branchName = "" }
+    gitOperation = ""
+    editing = false
+    editTemplate = false
+    refresh()
+    run("owl-send omaprojects-widget.owl refresh >/dev/null 2>&1 || true")
+  }
+  when deadline > 0 && tick > deadline {
+    cloneId = ""
+    deadline = 0
+    result = str.failed
+    pageId = 1
+  }
+  when cloneId != "" && job.token == cloneId {
+    deadline = 0
+    cloneId = ""
+    result = job.message
+    if result != "OK" { pageId = 1; modeId = 2 }
+  }
+  when result == "OK" {
+    archived = false
+    query = ""
+    remoteUrl = ""
+    modeId = 0
+    pageId = 0
+    pname = ""
+    description = ""
+    result = ""
+    refresh()
+    run("owl-send omaprojects-widget.owl refresh >/dev/null 2>&1 || true")
+  }
+  Column {
+    fill: width; height: screenHeight
+    background: deep
+    padding: [14, 14]
+    gap: 12
+    Row {
+      fill: width
+      align: center
+      if pageId != 0 {
+        Box { size: 44; radius: 8 * corners; background: card; align: center; onTap: { pageId = 0; picking = false; response = ""; confirmOp = ""; editTemplate = false }
+          Text { text: "←"; align: center; fontSize: 24; color: ink }
+        }
+      }
+      Text { text: pageId == 0 ? str.heading : pageId == 1 ? str.newProject : pageId == 3 ? (active.name ?? str.project) : str.settings; weight: 1; maxLines: 1; fontSize: 24; bold: true; color: ink }
+      if pageId == 0 {
+        Box { size: 44; radius: 8 * corners; background: card; align: center; onTap: pageId = 2
+          Image { src: "pixel:gear"; size: 22; tint: ink; label: str.settings }
+        }
+      }
+    }
+    if response != "" || gitJob != "" {
+      Text { text: busy ? str.working : response; color: busy ? sub : response == str.saved ? green : red; fontSize: 14; onTap: { if !busy { response = "" } } }
+    }
+    if pageId == 0 {
+      Row {
+        fill: width
+        align: center
+        Input { weight: 1; text: query; placeholder: str.search; color: ink; background: card; padding: 11; radius: 8 * corners; underline: false; onChange: query = value }
+        Text { text: archived ? str.allProjects : str.archive; padding: [6, 10]; color: mint; onTap: { archived = !archived; query = "" } }
+      }
+      Box { fill: width; height: 54; background: mint; radius: 8 * corners; align: center
+        onTap: { if !busy { pageId = 1; result = ""; remoteUrl = "" } }
+        Text { text: cloneId != "" ? str.cloning : str.addProject; align: center; fontSize: 17; bold: true; color: deep }
+      }
+      Row {
+        fill: width
+        align: center
+        Text { text: "~/Projects"; color: sub; fontSize: 14; weight: 1; onTap: run("omarchy-files ~/Projects") }
+        Text { text: "${str.total}: ${len(projects)}"; color: sub; fontSize: 14 }
+      }
+      Column {
+        fill: width
+        weight: 1
+        lazy: true
+        gap: 12
+        if data == null || !data.ok || len(projects) == 0 {
+          Text { text: data == null ? str.loading : !data.ok ? str.loadError : str.none; color: sub; onTap: refresh() }
+        }
+        for p in projects key p.path {
+          let rowBin = p.agent != "" ? p.agent : p.defaultAgent != "" ? p.defaultAgent : systemBin
+          let rowAgent = find(available, a => a.bin == rowBin)
+          Column {
+            fill: width
+            padding: 16
+            gap: 12
+            radius: 8 * corners
+            background: card
+            Row {
+              align: center
+              fill: width
+              onTap: { if !busy { selected = p.path; remoteUrl = ""; result = ""; response = ""; confirmOp = ""; panelId = 0; chosen = []; comment = ""; branchName = ""; taskText = ""; editing = false; section = 0; pageId = 3 } }
+              Text { text: p.pinned ? "★ ${p.name}" : p.name; bold: true; fontSize: 20; weight: 1; color: ink }
+              Text { text: "›"; color: accent; fontSize: 21; bold: true }
+            }
+            if p.git.state != "local" {
+              Row {
+                fill: width
+                align: center
+                onTap: { if !busy { selected = p.path; remoteUrl = ""; result = ""; response = ""; confirmOp = ""; panelId = 0; chosen = []; comment = ""; branchName = ""; taskText = ""; editing = false; section = 1; pageId = 3 } }
+                Text { text: "●"; color: p.git.state == "clean" ? green : p.git.state == "conflict" || p.git.state == "error" ? red : yellow }
+                Text { text: p.git.branch; weight: 1; maxLines: 1; fontSize: 13; color: ink }
+                Text { text: p.git.state == "clean" ? str.clean : p.git.state == "dirty" ? str.dirty : p.git.state == "conflict" ? str.conflict : p.git.state == "diverged" ? p.git.ahead : str.gitError; fontSize: 13; color: sub }
+              }
+            }
+            if details && p.desc != "" {
+              Text { text: p.desc; fontSize: 15; color: sub; maxLines: 4 }
+            }
+            Row {
+              fill: width
+              gap: 10
+              Box { weight: 1; height: 46; background: alpha(foreground, 0.08); radius: 8 * corners; align: center
+                onTap: run("omarchy-files ${sh(p.path)}")
+                Text { text: str.files; color: ink; bold: true; align: center }
+              }
+              Box { weight: 1; height: 46; background: alpha(accent, 0.13); radius: 8 * corners; align: center
+                onTap: {
+                  if rowAgent == null {
+                    if len(available) == 0 { launcher("agents") } else { selected = p.path; section = 2; response = ""; result = ""; taskText = ""; confirmOp = ""; pageId = 3; picking = true }
+                  } else {
+                    terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(p.path)} quick '' '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(rowBin)}", p.name)
+                  }
+                }
+                Text { text: rowAgent == null ? str.chooseAgent : str.agent; color: mix(accent, foreground, 0.35); bold: true; align: center }
+              }
+            }
+          }
+        }
+      }
+    } else {
+      Column {
+        weight: 1
+        fill: width
+        scroll: true
+        gap: 14
+        if pageId == 1 {
+          Row {
+            fill: width
+            gap: 5
+            for i in range(3) {
+              Box {
+                weight: 1
+                height: 44
+                align: center
+                radius: 8 * corners
+                background: modeId == i ? mint : card
+                onTap: { if !busy { modeId = i; result = "" } }
+                Text { text: i == 0 ? str.localMode : i == 1 ? str.initMode : str.cloneMode; fontSize: 13; align: center; color: modeId == i ? deep : ink }
+              }
+            }
+          }
+          if modeId != 0 {
+            Text { text: modeId == 2 ? str.repo : str.remoteHint; color: ink }
+            Input { text: remoteUrl; placeholder: "https://… / git@…"; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: remoteUrl = value }
+          }
+          Text { text: str.name; color: ink; bold: true }
+          Input { text: pname; placeholder: modeId == 2 ? str.autoName : str.nameHint; fill: width; color: ink; background: card; radius: 8 * corners; padding: 14; underline: false; onChange: pname = value }
+          Text { text: str.description; color: ink; bold: true }
+          Input { text: description; placeholder: str.optional; lines: 6; fill: width; color: ink; background: card; radius: 8 * corners; padding: 14; underline: false; onChange: description = value }
+          Text { text: modeId == 2 ? str.cloneHint : str.hint; color: sub; fontSize: 14 }
+          if result != "" && result != "..." {
+            Text { text: result; color: red }
+          }
+          Box { fill: width; height: 52; radius: 8 * corners; align: center; background: !canCreate || busy ? sub : mint
+            onTap: {
+              if canCreate && !busy {
+                if modeId == 2 {
+                  result = ""
+                  cloneId = "..."
+                  deadline = tick + 660
+                  cloneId = run("python -Es @RUNTIME@/omaprojects.py --clone ${sh(lang())} ${sh(pname)} ${sh(description)} ${sh(remoteUrl)}")
+                } else {
+                  result = "..."
+                  result = run("python -Es @RUNTIME@/omaprojects.py --lang ${sh(lang())} ${sh(modeId == 1 ? 'init' : 'local')} ${sh(pname)} ${sh(description)} ${sh(remoteUrl)}")
+                }
+              }
+            }
+            Text { text: busy ? (modeId == 2 ? str.cloning : str.creating) : modeId == 2 ? str.cloneAction : str.create; bold: true; color: deep; align: center }
+          }
+        } else if pageId == 3 {
+          Row {
+            fill: width
+            for i in range(3) {
+              Box { weight: 1; height: 42; radius: 8 * corners; align: center; background: i == section ? mint : card
+                onTap: { if !busy { section = i; picking = false; confirmOp = ""; response = ""; result = "" } }
+                Text { text: i == 0 ? str.project : i == 1 ? "Git" : str.sessions; align: center; color: section == i ? deep : ink; fontSize: 14; bold: true }
+              }
+            }
+          }
+          if active == null {
+            Text { text: str.loadError; color: sub; onTap: refresh() }
+          } else if section == 0 {
+          Text { text: active.path; fontSize: 14; color: sub }
+          Row { fill: width; gap: 6
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} pin ${sh(selected)} '' ''") } }
+            Text { text: active.pinned ? str.unpin : str.pin; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} archive ${sh(selected)} '' ''") } }
+            Text { text: active.archived ? str.restore : str.hideProject; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          if editing {
+          Input { text: editName; placeholder: str.name; lines: 1; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: editName = value }
+          Input { text: editDesc; placeholder: str.description; lines: 6; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: editDesc = value }
+          Text { text: str.display; fontSize: 14; color: sub }
+          Row { fill: width; gap: 6
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { editing = false }
+            Text { text: str.cancel; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} edit ${sh(selected)} ${sh(editName)} ${sh(editDesc)}") } }
+            Text { text: str.save; align: center; fontSize: 14; bold: true; color: deep }
+          }
+          }
+          } else {
+            if active.desc != "" { Text { text: active.desc; color: ink } }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { editName = active.name; editDesc = active.desc; editing = true }
+            Text { text: str.edit; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py guide ${sh(selected)} ${sh(lang())}", "AGENTS.md") }
+            Text { text: str.editGuide; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { run("omarchy-files ${sh(selected)}") }
+            Text { text: str.files; align: center; fontSize: 14; bold: true; color: ink }
+          }
+
+          } else if !loaded {
+            Text { text: more.ok ? str.loading : str.retry; color: sub; onTap: refresh() }
+          } else if section == 2 {
+          AgentPicker { }
+          if agentInfo != null && !picking && metaInfo.agent == agentBin {
+          if !canResume { Text { text: str.newOnly; fontSize: 14; color: sub } }
+          Row { fill: width; gap: 6
+          if canResume {
+          Box { weight: 1; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} last '' '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.resume; align: center; fontSize: 14; bold: true; color: deep }
+          }
+          }
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} new '' '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.newChat; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          Input { text: taskText; placeholder: str.task; lines: 4; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: taskText = value }
+          Row { fill: width; gap: 6
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} dev '' ${sh(taskText)} ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.dev; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} tests '' ${sh(taskText)} ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.tests; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} docs '' ${sh(taskText)} ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.docs; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          if metaInfo.hasPicker {
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} history '' '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name) }
+            Text { text: str.recent; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          } else if agentBin == "codex" {
+            Text { text: str.recent; fontSize: 14; color: sub }
+            if len(metaInfo.sessions) == 0 { Text { text: str.noChat; color: sub } }
+            for chat in metaInfo.sessions key chat.id {
+              Column {
+                fill: width
+                background: card
+                padding: 12
+                radius: 8 * corners
+                onTap: terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(selected)} resume ${sh(chat.id)} '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(agentBin)}", active.name)
+                Text { text: chat.title; color: ink; maxLines: 2; fontSize: 15 }
+                Text { text: chat.busy ? "${chat.date}  ·  ${str.occupied}" : chat.date; color: chat.busy ? yellow : sub; fontSize: 13 }
+              }
+            }
+          }
+          }
+          } else {
+            let g = repo ?? active.git
+            if g.state == "local" {
+              Text { text: str.connectHint; color: sub }
+            } else {
+              Column {
+                fill: width
+                padding: 14
+                gap: 10
+                background: card
+                radius: 8 * corners
+                Text { text: g.state == "clean" ? str.clean : g.state == "dirty" ? str.dirty : g.state == "conflict" ? str.conflict : g.state == "diverged" ? str.diverged : str.gitError; color: g.state == "clean" ? green : g.state == "conflict" || g.state == "error" ? red : yellow }
+                Text { text: "${str.branch}  ${g.branch}"; color: ink }
+                if g.upstream != "" {
+                  Text { text: "${g.upstream}  ${g.ahead}"; color: ink }
+                }
+                Text { text: g.origin == "" ? str.noRemote : "origin  ${g.origin}"; color: sub }
+              }
+              Text { text: str.statusHint; color: sub; fontSize: 14 }
+              Text { text: str.refreshGit; padding: [0, 10]; color: mint; onTap: { refresh(); confirmOp = "" } }
+          if repo != null {
+            if confirmOp != "" {
+              Column {
+                fill: width
+                gap: 10
+                background: alpha(accent, 0.1)
+                padding: 12
+                Text { text: confirmOp == "push" ? str.pushNote : confirmOp == "pull" ? str.pullNote : str.switchBranch; color: ink }
+                Text { text: targetBranch; color: ink; bold: true }
+                if confirmOp != "switch" {
+                  Text { text: confirmOp == "push" ? repo.pushUrl : repo.origin; color: sub; fontSize: 13 }
+                }
+                if confirmOp == "push" { Text { text: repo.head; color: sub; fontSize: 12 } }
+          Box { fill: width; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { if !busy {
+            if confirmOp == "push" {
+              if !busy { gitOperation = "push"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} push ${sh(selected)} ${sh(pushToken)} ''") }
+            } else if confirmOp == "pull" {
+              if targetBranch == repo.branch { if !busy { gitOperation = "pull"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} pull ${sh(selected)} '' ''") } }
+            } else {
+              if !busy { gitOperation = "switch"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} switch ${sh(selected)} ${sh(targetBranch)} ''") }
+            }
+            confirmOp = ""
+          } }
+            Text { text: confirmOp == "push" ? str.pushConfirm : confirmOp == "pull" ? "Pull" : str.switchBranch; align: center; fontSize: 14; bold: true; color: deep }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { confirmOp = "" }
+            Text { text: str.cancel; align: center; fontSize: 14; bold: true; color: ink }
+          }
+
+              }
+            } else {
+              if repo.origin != "" {
+                Row {
+                  fill: width
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if !busy { gitOperation = "fetch"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} fetch ${sh(selected)} '' ''") } }
+            Text { text: "Fetch"; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { targetBranch = repo.branch; confirmOp = "pull" }
+            Text { text: "Pull"; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          if repo.token != "" {
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { pushToken = repo.token; targetBranch = repo.branch; confirmOp = "push" }
+            Text { text: "Push"; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+                }
+              }
+              for i in range(4) {
+                Row { fill: width; align: center; background: card; radius: 8 * corners; padding: 13
+                  onTap: { panelId = i+1 == panelId ? 0 : i+1; if panelId == 4 { authorName = metaInfo.name; authorEmail = metaInfo.email } }
+                  Text { text: i == 0 ? str.filesChanged : i == 1 ? str.history : i == 2 ? str.branches : str.author; weight: 1; color: ink; bold: true; fontSize: 15 }
+                  Text { text: i+1 == panelId ? "−" : "+"; color: mint; fontSize: 19 }
+                }
+                if panelId == i+1 {
+                  if i == 0 {
+                    if len(repo.changes) == 0 { Text { text: str.clean; color: sub } }
+                    if repo.moreChanges { Text { text: str.limited; color: yellow } }
+                    if len(repo.changes) > 0 {
+                      Text { text: str.selectFiles; color: sub; fontSize: 14 }
+                      for f in repo.changes key f.path {
+                        Text { text: (contains(chosen, f.path) ? "☑ " : "□ ") + f.code + "  " + f.path; color: contains(chosen, f.path) ? mint : ink; padding: [4, 10]; fontSize: 14
+                          onTap: { chosen = contains(chosen, f.path) ? filter(chosen, x => x != f.path) : flatten([chosen, [f.path]]) }
+                        }
+                      }
+          Input { text: comment; placeholder: str.message; lines: 3; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: comment = value }
+          Box { fill: width; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { if len(chosen) > 0 && trim(comment) != "" { if !busy { gitOperation = "commit"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} commit ${sh(selected)} ${sh(comment)} ${sh(toJson(chosen))}") } } else { response = str.check } }
+            Text { text: str.commit + " (" + str(len(chosen)) + ")"; align: center; fontSize: 14; bold: true; color: deep }
+          }
+
+                    }
+                  } else if i == 1 {
+                    if len(repo.history) == 0 { Text { text: str.none; color: sub } }
+                    for c in repo.history {
+                      Column { fill: width
+                        Text { text: c.subject; color: ink; fontSize: 15 }
+                        Text { text: "${c.hash}   ${c.date}"; color: sub; fontSize: 13 }
+                      }
+                    }
+                  } else if i == 2 {
+                    if repo.moreBranches { Text { text: str.limited; color: yellow } }
+                    for b in repo.branches {
+                      Text { text: b == repo.branch ? "●  ${b}" : "○  ${b}"; color: b == repo.branch ? mint : ink; padding: [0, 10]
+                        onTap: { if b != repo.branch { targetBranch = b; confirmOp = "switch" } }
+                      }
+                    }
+          Input { text: branchName; placeholder: str.newBranch; lines: 1; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: branchName = value }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if !busy { gitOperation = "create"; gitJob = "..."; gitDeadline = tick + 660; gitJob = run("python -Es @RUNTIME@/manager.py job ${sh(lang())} create ${sh(selected)} ${sh(branchName)} ''") } }
+            Text { text: str.createBranch; align: center; fontSize: 14; bold: true; color: ink }
+          }
+
+                  } else {
+          Text { text: str.authorNote; fontSize: 14; color: sub }
+          Input { text: authorName; placeholder: str.name; lines: 1; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: authorName = value }
+          Input { text: authorEmail; placeholder: "Email"; lines: 1; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: authorEmail = value }
+          Box { fill: width; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} identity ${sh(selected)} ${sh(authorName)} ${sh(authorEmail)}") } }
+            Text { text: str.save; align: center; fontSize: 14; bold: true; color: deep }
+          }
+
+                  }
+                }
+              }
+            }
+          }
+            }
+            if g.origin == "" && g.state != "error" {
+              Text { text: g.state == "local" ? str.remoteHint : str.repo; color: ink }
+              Input { text: remoteUrl; placeholder: "https://… / git@…"; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: remoteUrl = value }
+              if result != "" && result != "..." { Text { text: result; color: red } }
+              Box {
+                fill: width
+                height: 50
+                background: busy || (g.state != "local" && trim(remoteUrl) == "") ? sub : mint
+                radius: 8 * corners
+                align: center
+                onTap: {
+                  if !busy && (g.state == "local" || trim(remoteUrl) != "") {
+                    result = "..."
+                    result = run("python -Es @RUNTIME@/omaprojects.py --lang ${sh(lang())} connect ${sh(last(split(active.path, "/")))} '' ${sh(remoteUrl)}")
+                  }
+                }
+                Text { text: g.state == "local" ? str.connect : str.addRemote; color: deep; bold: true; align: center }
+              }
+            }
+          }
+        } else {
+          for i in range(2) {
+            Row {
+              fill: width
+              background: card
+              radius: 8 * corners
+              padding: 16
+              align: center
+              onTap: { if i == 0 { byName = !byName } else { details = !details } }
+              Text { text: i == 0 ? str.sort : str.descriptions; weight: 1; color: ink }
+              Text { text: i == 0 ? (byName ? str.byName : str.byDate) : (details ? str.shown : str.hidden); color: mint }
+            }
+          }
+          Text { text: str.defaultAgent; fontSize: 14; color: sub }
+          AgentPicker { }
+          if editTemplate {
+          Text { text: str.templateHelp; fontSize: 14; color: sub }
+          Input { text: templateText; placeholder: str.templates; lines: 12; fill: width; color: ink; background: card; radius: 8 * corners; padding: 12; underline: false; onChange: templateText = value }
+          Row { fill: width; gap: 6
+          Box { weight: 1; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { editTemplate = false }
+            Text { text: str.cancel; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { weight: 1; height: 45; background: mint; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} template '' ${sh(templateText)} ''") } }
+            Text { text: str.save; align: center; fontSize: 14; bold: true; color: deep }
+          }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} template '' '' ''") } }
+            Text { text: str.resetTpl; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          } else {
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { if metaInfo.template != null { templateText = metaInfo.template; editTemplate = true } }
+            Text { text: str.templates; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          Text { text: str.sshInfo; fontSize: 14; color: sub }
+          for k in flatten([[""], metaInfo.keys ?? []]) {
+            Text { text: (k == metaInfo.key ? "●  " : "○  ") + (k == "" ? str.autoKey : k); color: k == metaInfo.key ? mint : ink; padding: 10; background: card; radius: 8 * corners
+              onTap: { if !busy { response = "..."; response = run("python -Es @RUNTIME@/manager.py change ${sh(lang())} ssh '' ${sh(k)} ''") } }
+            }
+          }
+          if metaInfo.publicKey != null && metaInfo.publicKey != "" {
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { copy(metaInfo.publicKey) }
+            Text { text: str.copyPublic; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          }
+          Text { text: str.keyNote; fontSize: 14; color: sub }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { terminal("python -Es @RUNTIME@/manager.py keygen", "SSH") }
+            Text { text: str.newKey; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { refresh() }
+            Text { text: str.refresh; align: center; fontSize: 14; bold: true; color: ink }
+          }
+          Box { fill: width; height: 45; background: card; radius: 8 * corners; align: center
+            onTap: { run("omarchy-files ~/Projects") }
+            Text { text: str.openFolder; align: center; fontSize: 14; bold: true; color: ink }
+          }
+
+        }
+      }
+    }
+  }
+}

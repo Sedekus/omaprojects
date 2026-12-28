@@ -1,0 +1,136 @@
+widget "omaprojects" {
+  meta { owl: 34 }
+  requires { pacman: ["python", "bash", "coreutils", "sqlite", "git", "openssh", "ca-certificates"] }
+  page: 3
+  order: 1
+  size: 6x2
+  minSize: 4x2
+  padding: 6
+  strings {
+    en { setupAgent: "Setup";
+      heading: "omaprojects"
+      settings: "Widget settings"
+      sort: "Sort by"
+      byName: "Name"
+      byDate: "Folder date"
+      rowsLabel: "Row height"
+      compact: "Compact"
+      normal: "Standard"
+      agent: "Agent"; files: "Files"; retry: "Tap to reload"; empty: "No projects"; loading: "Loading…" }
+    ru { setupAgent: "Выбор";
+      heading: "omaprojects"
+      settings: "Настройки виджета"
+      sort: "Сортировка"
+      byName: "По имени"
+      byDate: "По дате папки"
+      rowsLabel: "Высота строк"
+      compact: "Компактная"
+      normal: "Обычная"
+      agent: "Агент"; files: "Файлы"; retry: "Нажмите для повтора"; empty: "Нет проектов"; loading: "Загрузка…" }
+  }
+  source registry = android.agents
+  let available = registry.installed ?? []
+  let systemBin = registry.default.bin ?? ""
+  let bins = map(available, a => a.bin)
+  @BOOTSTRAP@
+  source drawer = android.drawer
+  let mainApp = find(drawer.apps, a => a.kind == "owl" && (a.key == "owl:omaprojects.owl" || a.name == "omaprojects"))
+  let narrow = (tileWidth ?? 360) < 280
+  state byName = false persist
+  state compact = true persist
+  let items = filter(data.out ?? [], p => !p.archived)
+  let projects = sortBy(byName ? sortBy(items, p => lower(p.name)) : items, p => p.pinned ? 0 : 1)
+  let rowHeight = min(compact ? 30 : 44, max(24, (tileHeight ?? 96) - 48))
+  Column {
+    fill: true
+    gap: 3
+    Row {
+      fill: width
+      align: center
+      height: 28
+      Canvas {
+        size: 22
+        onTap: open(mainApp.key ?? "owl:omaprojects.owl")
+        rect(7, 1, 14, 14, radius: 2, fill: muted)
+        rect(4, 4, 14, 14, radius: 2, fill: accent, stroke: background, width: 1)
+        rect(1, 7, 14, 14, radius: 2, fill: foreground, stroke: background, width: 1)
+        line(5, 14, 7, 16, stroke: background, width: 2, cap: round)
+        line(7, 16, 11, 12, stroke: background, width: 2, cap: round)
+      }
+      Text { text: str.heading; fontSize: 16; color: accent; bold: true; weight: 1; onTap: open(mainApp.key ?? "owl:omaprojects.owl") }
+      Box {
+        width: 36
+        height: 28
+        align: center
+        onTap: screen()
+        Image { src: "pixel:gear"; size: 18; tint: foreground; label: str.settings }
+      }
+    }
+    Box { fill: width; height: 1; background: alpha(foreground, 0.16) }
+    Column {
+      fill: width
+      weight: 1
+      lazy: true
+      gap: 2
+      if data == null || !data.ok || len(items) == 0 {
+        Text { text: data == null ? str.loading : !data.ok ? str.retry : str.empty; color: muted; onTap: refresh() }
+      }
+      for p in projects key p.path {
+          let rowBin = p.agent != "" ? p.agent : p.defaultAgent != "" ? p.defaultAgent : systemBin
+          let rowAgent = find(available, a => a.bin == rowBin)
+        Row {
+          fill: width
+          align: center
+          gap: narrow ? 4 : 8
+          if p.git.state != "local" {
+            Text { text: "●"; fontSize: 11; color: p.git.state == "clean" ? green : p.git.state == "conflict" || p.git.state == "error" ? red : yellow }
+          }
+          Text { text: p.pinned ? "★ ${p.name}" : p.name; color: foreground; weight: 1; bold: true; maxLines: 1; fontSize: narrow ? 13 : 14 }
+          Box {
+            width: narrow ? 54 : 74
+            height: rowHeight
+            radius: 8 * corners
+            background: alpha(accent, 0.14)
+            align: center
+            onTap: {
+                  if rowAgent == null {
+                    launcher("agents")
+                  } else {
+                    terminal("python -Es @RUNTIME@/manager.py agent ${sh(lang())} ${sh(p.path)} quick '' '' ${sh(systemBin)} ${sh(toJson(bins))} ${sh(rowBin)}", p.name)
+                  }
+                }
+            Text { text: rowAgent == null ? str.setupAgent : str.agent; align: center; color: mix(accent, foreground, 0.35); fontSize: narrow ? 12 : 13; bold: true }
+          }
+          Box {
+            width: narrow ? 54 : 74
+            height: rowHeight
+            radius: 8 * corners
+            background: alpha(foreground, 0.08)
+            align: center
+            onTap: run("omarchy-files ${sh(p.path)}")
+            Text { text: str.files; align: center; color: foreground; fontSize: narrow ? 12 : 13 }
+          }
+        }
+      }
+    }
+  }
+  screen {
+    title: str.settings
+    Column {
+      padding: [12, 0]
+      gap: 12
+      for i in range(2) {
+        Row {
+          fill: width
+          padding: 14
+          align: center
+          background: mix(background, foreground, 0.055)
+          radius: 8 * corners
+          onTap: { if i == 0 { byName = !byName } else { compact = !compact } }
+          Text { text: i == 0 ? str.sort : str.rowsLabel; weight: 1; color: foreground }
+          Text { text: i == 0 ? (byName ? str.byName : str.byDate) : (compact ? str.compact : str.normal); color: mix(accent, foreground, 0.35) }
+        }
+      }
+    }
+  }
+}

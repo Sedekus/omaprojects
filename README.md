@@ -1,4 +1,4 @@
-# omaprojects 1.2.0
+# omaprojects 1.2.1
 
 [Русский](#русский) · [English](#english) · [App](dist/omaprojects.owl) · [Widget](dist/omaprojects-widget.owl)
 
@@ -21,6 +21,8 @@
 4. Для диалогов установите и авторизуйте агента через настройки Omalauncher. По умолчанию используется системный агент. Git и список проектов доступны и без агента.
 
 ### Данные и ограничения
+
+Приложение проверяет список проектов и состояние Git раз в минуту, виджет — раз в пять минут.
 
 На этом устройстве приложение показывает папки в `~/Projects`, содержащие AGENTS.md или Git. Оно использует локальные настройки, SSH и историю установленного агента. В поставке нет пользовательских проектов, ключей, аккаунтов или переписки. Скриншоты содержат вымышленные примеры. Использование удалённых Git-серверов и агентов регулируется настройками этих сервисов. Не вставляйте пароли и токены в URL. Используйте доверенные репозитории и проверяйте адрес перед Push.
 
@@ -55,6 +57,8 @@ Create a folder or clone a repository over HTTPS or SSH. Browse files, review ch
 4. Install and sign in to your preferred agent through Omalauncher. omaprojects follows the launcher default initially. Other features work without an agent.
 
 ### Data and limitations
+
+The app checks the project list and Git status every minute. The widget checks every five minutes.
 
 omaprojects lists local folders in `~/Projects` containing AGENTS.md or Git metadata. It uses this device’s preferences, SSH configuration and agent history. No personal projects, keys, accounts or chat history are bundled. Screenshots use fictional data. Remote Git operations and agent requests use the services you configure. Keep credentials out of repository URLs, use trusted projects and check the destination before pushing.
 

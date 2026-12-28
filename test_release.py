@@ -10,6 +10,12 @@ import build_release
 
 
 class ReleaseTests(unittest.TestCase):
+    def test_project_refresh_intervals(self):
+        files = build_release.build()
+        for name, interval in (("omaprojects.owl", "1m"), ("omaprojects-widget.owl", "5m")):
+            with self.subTest(name=name):
+                self.assertIn(f'""") every {interval} json status', files[name])
+
     def test_isolated_bootstrap(self):
         for name, source in build_release.build().items():
             with self.subTest(name=name), tempfile.TemporaryDirectory() as home:

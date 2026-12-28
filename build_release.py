@@ -6,7 +6,7 @@ import sys
 HERE = Path(__file__).resolve().parent
 MODULES = ("agents_backend.py", "git_projects.py", "manager.py", "omaprojects.py")
 FILES = ("omaprojects.owl", "omaprojects-widget.owl")
-VERSION = "1.2.0"
+VERSION = "1.2.1"
 
 # The scripts remain readable in the shared file. Only a fixed set of files is
 # installed, under a content-specific path. No downloads or local state export.
@@ -52,9 +52,10 @@ def build():
     cmd = INSTALLER.replace("@HASH@", digest).replace("@PAYLOAD@", payload)
     if any(token in cmd for token in ('"""', '${', '/root/', 'END_PROJECTS_PYTHON\nEND_PROJECTS_PYTHON')):
         raise ValueError("Unsafe embedded command")
-    bootstrap = 'source data = cmd("""' + cmd + '\n""") every 30s json status'
     result = {}
     for name in FILES:
+        interval = "1m" if name == "omaprojects.owl" else "5m"
+        bootstrap = 'source data = cmd("""' + cmd + f'\n""") every {interval} json status'
         template = (HERE / "ui" / (name + ".in")).read_text()
         desc = ("Manage local projects, Git branches, commits and project-specific Omalauncher agents."
                 if name == FILES[0] else "Open project files and launch your selected coding agent from the home screen.")

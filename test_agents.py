@@ -89,7 +89,7 @@ class AgentTests(unittest.TestCase):
     def test_distribution(self):
         for name, source in build().items():
             self.assertIn('license: "MIT"', source)
-            self.assertIn("// Copyright (c) 2026 omaprojects contributors", source)
+            self.assertIn("// Copyright (c) 2026 Sedekus", source)
             self.assertIn("source registry = android.agents", source)
             self.assertIn("quick '' ''", source)
             self.assertEqual(source, (HERE/"dist"/name).read_text())

@@ -65,7 +65,7 @@ def build():
         source = source.replace("@BOOTSTRAP@", bootstrap)
         if source.count(bootstrap) != 1 or "/root/" in source:
             raise ValueError(name)
-        notice = "".join(("// " + line).rstrip() + "\n" for line in (HERE / "dist" / "LICENSE").read_text().splitlines())
+        notice = "".join(("// " + line).rstrip() + "\n" for line in (HERE / "LICENSE").read_text().splitlines())
         result[name] = source.rstrip() + "\n\n" + notice
     return result
 
@@ -73,6 +73,7 @@ def build():
 if __name__ == "__main__":
     dest = HERE / "dist"
     dest.mkdir(exist_ok=True)
+    (dest / "LICENSE").write_bytes((HERE / "LICENSE").read_bytes())
     for name, source in build().items():
         (dest / name).write_text(source)
         if "--install" in sys.argv:
